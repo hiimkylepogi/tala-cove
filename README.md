@@ -38,6 +38,8 @@ After a request is sent, "Add these nights to your calendar" downloads an all-da
 
 The request form has a hidden spam trap (a "honeypot" field named `_gotcha`). People never see it, and keyboard users skip past it. A bot that fills it in sees the usual confirmation, but nothing is sent.
 
+"When to come" shows each month's weather and how busy it gets (Quiet, Steady or Busy, matching the mock availability). "See dates" fills in the first open nights in that month, keeping the chosen villa and length of stay.
+
 Booking needs JavaScript. With it turned off, the form is hidden and a short note in its place explains why.
 
 ## Settings (js/config.js)

@@ -29,7 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="css/style.css">
-<noscript><style>#bookForm,.villa__choose,.menu-btn{display:none}</style></noscript>
+<noscript><style>#bookForm,.villa__choose,.month__go,.menu-btn{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#booking">Skip to booking</a>
@@ -343,6 +343,88 @@
         <tr><td class="num">15:30</td><td>The cove</td><td class="num">16:10 at the jetty</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section class="section seasons" id="seasons" aria-labelledby="seasons-title">
+    <div class="seasons__head">
+      <h2 id="seasons-title">When to come.</h2>
+      <p class="prose">Dry and calm from December to May. From June to October it rains more, and the cove is at its quietest. Pick a month to see its first open nights.</p>
+    </div>
+    <ol class="months">
+      <li class="month" data-month="0">
+        <h3 class="month__name"><span aria-hidden="true">Jan</span><span class="visually-hidden">January</span></h3>
+        <p class="month__level"><span class="level level--2" aria-hidden="true"><i></i><i></i><i></i></span>Steady</p>
+        <p class="month__weather">Dry, with a cool north breeze. Busy until the 3rd.</p>
+        <button class="month__go" type="button" data-month="0">See dates<span class="visually-hidden"> in January</span></button>
+      </li>
+      <li class="month" data-month="1">
+        <h3 class="month__name"><span aria-hidden="true">Feb</span><span class="visually-hidden">February</span></h3>
+        <p class="month__level"><span class="level level--2" aria-hidden="true"><i></i><i></i><i></i></span>Steady</p>
+        <p class="month__weather">Dry and calm, the clearest water. Valentine's fills up.</p>
+        <button class="month__go" type="button" data-month="1">See dates<span class="visually-hidden"> in February</span></button>
+      </li>
+      <li class="month" data-month="2">
+        <h3 class="month__name"><span aria-hidden="true">Mar</span><span class="visually-hidden">March</span></h3>
+        <p class="month__level"><span class="level level--2" aria-hidden="true"><i></i><i></i><i></i></span>Steady</p>
+        <p class="month__weather">Dry and warm, with long, still evenings.</p>
+        <button class="month__go" type="button" data-month="2">See dates<span class="visually-hidden"> in March</span></button>
+      </li>
+      <li class="month" data-month="3">
+        <h3 class="month__name"><span aria-hidden="true">Apr</span><span class="visually-hidden">April</span></h3>
+        <p class="month__level"><span class="level level--2" aria-hidden="true"><i></i><i></i><i></i></span>Steady</p>
+        <p class="month__weather">Hot and glassy. Swim before ten.</p>
+        <button class="month__go" type="button" data-month="3">See dates<span class="visually-hidden"> in April</span></button>
+      </li>
+      <li class="month" data-month="4">
+        <h3 class="month__name"><span aria-hidden="true">May</span><span class="visually-hidden">May</span></h3>
+        <p class="month__level"><span class="level level--2" aria-hidden="true"><i></i><i></i><i></i></span>Steady</p>
+        <p class="month__weather">The hottest month. The rains are close.</p>
+        <button class="month__go" type="button" data-month="4">See dates<span class="visually-hidden"> in May</span></button>
+      </li>
+      <li class="month" data-month="5">
+        <h3 class="month__name"><span aria-hidden="true">Jun</span><span class="visually-hidden">June</span></h3>
+        <p class="month__level"><span class="level level--1" aria-hidden="true"><i></i><i></i><i></i></span>Quiet</p>
+        <p class="month__weather">The rains begin: short afternoon showers.</p>
+        <button class="month__go" type="button" data-month="5">See dates<span class="visually-hidden"> in June</span></button>
+      </li>
+      <li class="month" data-month="6">
+        <h3 class="month__name"><span aria-hidden="true">Jul</span><span class="visually-hidden">July</span></h3>
+        <p class="month__level"><span class="level level--1" aria-hidden="true"><i></i><i></i><i></i></span>Quiet</p>
+        <p class="month__weather">Wet, with a few storm days.</p>
+        <button class="month__go" type="button" data-month="6">See dates<span class="visually-hidden"> in July</span></button>
+      </li>
+      <li class="month" data-month="7">
+        <h3 class="month__name"><span aria-hidden="true">Aug</span><span class="visually-hidden">August</span></h3>
+        <p class="month__level"><span class="level level--1" aria-hidden="true"><i></i><i></i><i></i></span>Quiet</p>
+        <p class="month__weather">The wettest month. Storms can stop the boat.</p>
+        <button class="month__go" type="button" data-month="7">See dates<span class="visually-hidden"> in August</span></button>
+      </li>
+      <li class="month" data-month="8">
+        <h3 class="month__name"><span aria-hidden="true">Sep</span><span class="visually-hidden">September</span></h3>
+        <p class="month__level"><span class="level level--1" aria-hidden="true"><i></i><i></i><i></i></span>Quiet</p>
+        <p class="month__weather">Wet and green, with a few storm days.</p>
+        <button class="month__go" type="button" data-month="8">See dates<span class="visually-hidden"> in September</span></button>
+      </li>
+      <li class="month" data-month="9">
+        <h3 class="month__name"><span aria-hidden="true">Oct</span><span class="visually-hidden">October</span></h3>
+        <p class="month__level"><span class="level level--1" aria-hidden="true"><i></i><i></i><i></i></span>Quiet</p>
+        <p class="month__weather">The rain eases and the hills are greenest.</p>
+        <button class="month__go" type="button" data-month="9">See dates<span class="visually-hidden"> in October</span></button>
+      </li>
+      <li class="month" data-month="10">
+        <h3 class="month__name"><span aria-hidden="true">Nov</span><span class="visually-hidden">November</span></h3>
+        <p class="month__level"><span class="level level--2" aria-hidden="true"><i></i><i></i><i></i></span>Steady</p>
+        <p class="month__weather">Showers fade as the month goes on.</p>
+        <button class="month__go" type="button" data-month="10">See dates<span class="visually-hidden"> in November</span></button>
+      </li>
+      <li class="month" data-month="11">
+        <h3 class="month__name"><span aria-hidden="true">Dec</span><span class="visually-hidden">December</span></h3>
+        <p class="month__level"><span class="level level--3" aria-hidden="true"><i></i><i></i><i></i></span>Busy</p>
+        <p class="month__weather">Dry again. Christmas fills the cove from the 20th.</p>
+        <button class="month__go" type="button" data-month="11">See dates<span class="visually-hidden"> in December</span></button>
+      </li>
+    </ol>
+    <p class="caption">How busy each month gets, and its weather, are illustrative.</p>
   </section>
 
   <section class="section dusk" id="dusk" aria-labelledby="dusk-title">

@@ -51,6 +51,7 @@
       (c.extras ? `\nWith ${c.extras}.` : "") +
       `\nThe boat leaves the mainland jetty at 9:00 and 13:00, and the cove at 11:00 and 15:30.`,
     calPlace: "Tala Cove, Isla Malinaw",
+    yourDates: "Your dates",
     locale: "en-PH"
   };
   const t = (key, ...args) => { const v = TEXT[key]; return typeof v === "function" ? v(...args) : v; };
@@ -162,7 +163,26 @@
     holdBtn.disabled = true;
   }
 
+  /* ---------- When to come: mark the month of the chosen arrival ---------- */
+  const yoursTag = document.createElement("p");
+  yoursTag.className = "month__yours";
+  yoursTag.textContent = t("yourDates");
+  function markMonth() {
+    document.querySelectorAll(".month.is-yours").forEach(li => li.classList.remove("is-yours"));
+    yoursTag.remove();
+    const a = parse(checkin.value);
+    const li = a && document.querySelector(`.month[data-month="${a.getMonth()}"]`);
+    if (!li) return;
+    li.classList.add("is-yours");
+    li.querySelector(".month__weather").after(yoursTag);
+  }
+
   function compute() {
+    quoteDates();
+    markMonth();
+  }
+
+  function quoteDates() {
     const a = parse(checkin.value), b = parse(checkout.value);
     if (a) checkout.min = iso(addDays(a, MIN_NIGHTS));
     let error = "";
@@ -388,6 +408,35 @@
     const target = !bookForm.hidden ? checkin : !requestForm.hidden ? $("name") : confirmBox;
     setTimeout(() => target.focus({ preventScroll: true }), 400);
   });
+
+  /* ---------- When to come: "See dates" picks the month's first open nights ----------
+     Keeps the chosen villa and length of stay. Looks at the next time that month
+     comes round, then the year after; if nothing is free, it shows the month's first
+     night and compute() explains what's full. */
+  function firstOpenIn(m) {
+    const a0 = parse(checkin.value), b0 = parse(checkout.value);
+    let nights = a0 && b0 ? Math.round((b0 - a0) / 86400000) : 4;
+    if (!(nights >= MIN_NIGHTS && nights <= MAX_NIGHTS)) nights = 4;
+    const first = addDays(today, 1);
+    const startOf = year => { const d = new Date(year, m, 1); return d < first ? new Date(first) : d; };
+    const year0 = first.getFullYear() + (m < first.getMonth() ? 1 : 0);
+    for (const year of [year0, year0 + 1]) {
+      for (let d = startOf(year); d.getMonth() === m; d = addDays(d, 1)) {
+        if (availability(villa.value, d, nights).free > 0) return { a: d, nights };
+      }
+    }
+    return { a: startOf(year0), nights };
+  }
+
+  document.querySelectorAll(".month__go").forEach(btn => btn.addEventListener("click", () => {
+    const { a, nights } = firstOpenIn(Number(btn.dataset.month));
+    checkin.value = iso(a);
+    checkout.value = iso(addDays(a, nights));
+    requestForm.hidden = true; confirmBox.hidden = true; bookForm.hidden = false;
+    compute();
+    $("booking").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    setTimeout(() => checkin.focus({ preventScroll: true }), 400);
+  }));
 
   /* ---------- Messenger / Viber, shown only when configured ---------- */
   function renderContact() {

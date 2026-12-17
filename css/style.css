@@ -169,6 +169,27 @@ p{margin:0}
 
 .guestbook__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:48px}
 .guestbook__head .caption{margin-top:0;max-width:44ch}
+.seasons__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:48px}
+.months{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.month{display:flex;flex-direction:column;gap:10px;padding:18px 14px 20px;border-left:1px solid var(--rule-soft);position:relative}
+.month:first-child{border-left:0;padding-left:0}
+.month.is-yours::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--dusk)}
+.month:first-child.is-yours::before{left:0}
+.month__name{font:400 26px/1 var(--display)}
+.month__level{font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.level{display:inline-flex;gap:3px}
+.level i{width:7px;height:7px;border:1px solid var(--ink)}
+.level--1 i:nth-child(-n+1),.level--2 i:nth-child(-n+2),.level--3 i{background:var(--ink)}
+.month__weather{font-size:13px;line-height:1.45;color:var(--muted);flex:1}
+.month__yours{font-size:13px;font-weight:600;color:var(--dusk-ink)}
+.month__go{align-self:flex-start;border:0;background:none;padding:0;font:500 14px var(--text);color:var(--ink);text-decoration:underline;text-underline-offset:.22em;text-decoration-color:var(--rule-soft);cursor:pointer}
+.month__go:hover{text-decoration-color:var(--dusk)}
+.seasons > .caption{margin-top:10px}
+@media (max-width:1180px){
+  .months{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .month:nth-child(6n+1){border-left:0;padding-left:0}
+  .month:nth-child(n+7){border-top:1px solid var(--rule-soft)}
+}
 .guestbook__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
 .guestbook__list li{border-top:1px solid var(--rule);padding-top:22px}
 .guestbook__list figure{margin:0}
@@ -227,7 +248,7 @@ footer p{max-width:70ch}
   .masthead.is-open nav a{display:block;padding:14px 0;border-bottom:1px solid var(--rule-soft);font:400 26px/1.1 var(--display)}
   .masthead.is-open nav a:hover{text-decoration:none;color:var(--dusk-ink)}
   .lede{margin-top:0}
-  .cove,.villas__head,.night,.boat,.dusk__text,.guestbook__head,.price,.faq,.close{grid-template-columns:1fr}
+  .cove,.villas__head,.night,.boat,.dusk__text,.guestbook__head,.seasons__head,.price,.faq,.close{grid-template-columns:1fr}
   .guestbook__list{grid-template-columns:1fr;gap:32px}
   .villa{grid-template-columns:1fr auto;gap:10px 18px}
   .villa__art{grid-column:1/-1;max-width:240px;margin-bottom:6px}
@@ -235,6 +256,16 @@ footer p{max-width:70ch}
   .villa__desc{grid-column:1/-1}
   .night img{aspect-ratio:4/3}
   .dusk img{height:56svh}
+}
+@media (max-width:640px){
+  .months{grid-template-columns:1fr}
+  .month,.month:nth-child(6n+1){display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"name level go" "name weather weather";gap:4px 14px;align-items:baseline;padding:14px 0;border-left:0}
+  .month + .month,.month:nth-child(n+7){border-top:1px solid var(--rule-soft)}
+  .month__name{grid-area:name;font-size:24px}
+  .month__level{grid-area:level}
+  .month__weather{grid-area:weather}
+  .month__go{grid-area:go}
+  .month__yours{grid-column:2/-1}
 }
 @media (max-width:520px){
   body{font-size:16px}
