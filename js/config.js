@@ -20,7 +20,7 @@
                 Never add made-up entries here.
 */
 window.TALA_CONFIG = {
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/mgayzjlj",
   messenger: "",
   viber: "",
   guestbook: []
