@@ -229,16 +229,20 @@ footer p{max-width:70ch}
   @keyframes reveal{from{clip-path:inset(100% 0 0 0);transform:scale(1.06)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-  /* Scroll reveals (js/reveal.js adds .reveal only below the fold) */
+  /* Scroll reveals (js/reveal.js adds .reveal only below the fold).
+     Transitions sit on .is-in only: hiding is instant, showing animates. */
   .reveal--photo{overflow:hidden}
-  .reveal--photo img{transition:clip-path 1.4s var(--ease-out),transform 1.4s var(--ease-out)}
+  .reveal--photo.is-in img{transition:clip-path 1.4s var(--ease-out),transform 1.4s var(--ease-out)}
   .reveal--photo:not(.is-in) img{clip-path:inset(100% 0 0 0);transform:scale(1.06)}
-  .reveal--text{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
-  .reveal--text.reveal--late{transition-delay:.12s}
+  .reveal--text.is-in{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+  .reveal--text.reveal--late.is-in{transition-delay:.12s}
   .reveal--text:not(.is-in){opacity:0;transform:translateY(14px)}
+  /* Rows: table rows move their cells, since browsers don't reliably move a <tr> */
+  .reveal--row.is-in:not(tr),tr.reveal--row.is-in > *{transition:opacity .7s var(--ease-out) var(--delay,0ms),transform .7s var(--ease-out) var(--delay,0ms)}
+  .reveal--row:not(tr):not(.is-in),tr.reveal--row:not(.is-in) > *{opacity:0;transform:translateY(10px)}
 }
 @media print{
-  .reveal--photo img,.reveal--text{clip-path:none!important;transform:none!important;opacity:1!important}
+  .reveal--photo img,.reveal--text,.reveal--row,.reveal--row > *{clip-path:none!important;transform:none!important;opacity:1!important}
 }
 
 /* ---------- Narrow screens ---------- */

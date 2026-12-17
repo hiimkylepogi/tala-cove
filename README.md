@@ -20,7 +20,7 @@ css/style.css     all styles (design tokens are CSS variables at the top)
 js/menu.js        the Menu button on phones
 js/config.js      site settings: where requests are sent, Messenger and Viber links, guestbook entries
 js/guestbook.js   swaps the labelled example quotes for real ones from config.js
-js/reveal.js      scroll reveals: section photos unveil and headings rise in, once each (off with reduced motion)
+js/reveal.js      scroll reveals: photos unveil, headings rise in, villa/timetable/month rows come in one by one; once each, off with reduced motion
 js/booking.js     booking widget: dates, villa, guests, availability, extras, all-in price, request + confirmation
 404.html          "page not found" page; GitHub Pages serves it for any missing address
 favicon.svg       tab icon (a star: "tala" means star); apple-touch-icon.png is the 180px copy for phones
