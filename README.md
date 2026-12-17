@@ -18,7 +18,8 @@ python -m http.server 8000
 index.html        the page
 css/style.css     all styles (design tokens are CSS variables at the top)
 js/menu.js        the Menu button on phones
-js/config.js      site settings: where requests are sent, Messenger and Viber links
+js/config.js      site settings: where requests are sent, Messenger and Viber links, guestbook entries
+js/guestbook.js   swaps the labelled example quotes for real ones from config.js
 js/booking.js     booking widget: dates, villa, guests, availability, extras, all-in price, request + confirmation
 favicon.svg       tab icon (a star: "tala" means star); apple-touch-icon.png is the 180px copy for phones
 PRODUCT.md        who the site is for and what it must do
@@ -37,6 +38,7 @@ The chosen dates, villa and guests are kept in the address (`?in=2027-01-16&out=
 - **formEndpoint**: paste a [Formspree](https://formspree.io) form endpoint (or any URL that accepts a JSON POST) to receive real requests by email. Left empty, the form is a demo and nothing is sent.
 - **messenger** / **viber**: your Facebook Page username and Viber number. Each fills in a "Rather ask first?" link near the bottom of the page. Left empty, the links stay hidden.
 
+- **guestbook**: real guest quotes, with their permission. While it is empty, the "From the guestbook" section shows three examples, each marked "Example, not a real guest". Add one real entry and the examples disappear.
 
 ## Link previews
 

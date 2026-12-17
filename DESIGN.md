@@ -126,6 +126,7 @@ Square corners (0px) on every element. Rules are the only form language: full-wi
 - **Outline button:** a 1px ink border. On hover or when pressed (`aria-pressed`) it fills with ink.
 - **Ruled list / table:** villa rows, timetable, facts and sunset times, all separated by 1px ink rules, with figures in Gloock.
 - **Captioned figure:** a photo with a 13px Karst Text caption below; illustrative photos say so.
+- **Guestbook entry:** a ruled column (1px ink rule on top) with the quote in Gloock 22–27px, then the villa and stay in 14px Ink Soft. Example entries carry a 13px Karst Text line "Example, not a real guest". There are no star ratings, avatars or quote-mark ornaments.
 - **Pull line:** a Gloock 30–46px sentence followed by a body paragraph. It is never marked up as a quotation unless someone is quoted.
 
 ## Do's and Don'ts

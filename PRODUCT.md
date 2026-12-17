@@ -38,7 +38,7 @@ Name: Tala Cove ("tala" = star in Filipino). No existing visual identity.
 
 ## Evidence on Hand
 
-No real photos, reviews, awards or press. Do not fabricate testimonials, ratings or awards. Imagery must be licensed stock photos or drawn/illustrated.
+No real photos, reviews, awards or press. Do not fabricate testimonials, ratings or awards. The guestbook section shows example quotes only while it has no real entries, and each one is visibly labelled "Example, not a real guest"; real entries go in js/config.js. Imagery must be licensed stock photos or drawn/illustrated.
 
 ## Product Principles
 

@@ -163,6 +163,15 @@ p{margin:0}
 .sunsets li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
 .sunsets b{font:400 22px/1 var(--display)}
 
+.guestbook__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:48px}
+.guestbook__head .caption{margin-top:0;max-width:44ch}
+.guestbook__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.guestbook__list li{border-top:1px solid var(--rule);padding-top:22px}
+.guestbook__list figure{margin:0}
+.guestbook__list blockquote{margin:0;font:400 clamp(22px,2vw,27px)/1.25 var(--display);text-wrap:pretty}
+.guestbook__list figcaption{margin-top:18px;font-size:14px;color:var(--ink-2)}
+.guestbook__label{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+
 .price{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
 .price__cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,48px)}
 .price__cols h3{font:600 15px var(--text);padding-bottom:12px;border-bottom:1px solid var(--rule)}
@@ -214,7 +223,8 @@ footer p{max-width:70ch}
   .masthead.is-open nav a{display:block;padding:14px 0;border-bottom:1px solid var(--rule-soft);font:400 26px/1.1 var(--display)}
   .masthead.is-open nav a:hover{text-decoration:none;color:var(--dusk-ink)}
   .lede{margin-top:0}
-  .cove,.villas__head,.night,.boat,.dusk__text,.price,.faq,.close{grid-template-columns:1fr}
+  .cove,.villas__head,.night,.boat,.dusk__text,.guestbook__head,.price,.faq,.close{grid-template-columns:1fr}
+  .guestbook__list{grid-template-columns:1fr;gap:32px}
   .villa{grid-template-columns:1fr auto;gap:10px 18px}
   .villa__art{grid-column:1/-1;max-width:240px;margin-bottom:6px}
   .villa h3{grid-column:1/-1}
