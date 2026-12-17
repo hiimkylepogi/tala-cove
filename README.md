@@ -42,7 +42,7 @@ The chosen dates, villa and guests are kept in the address (`?in=2027-01-16&out=
 
 ## Link previews
 
-The page has Open Graph and Twitter tags, so a shared link shows a title, description and the lagoon photo in Messenger, Facebook, Viber and X. Once the site is live, add `<meta property="og:url" content="https://your-address/">` to the `<head>` with your real address.
+The page has Open Graph and Twitter tags, so a shared link shows a title, description and the lagoon photo in Messenger, Facebook, Viber and X. `og:url` points to the live site, https://hiimkylepogi.github.io/tala-cove/. If the site moves to another address, update that line in the `<head>`.
 
 ## Publish on GitHub Pages
 
