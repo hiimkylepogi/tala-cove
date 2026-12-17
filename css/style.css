@@ -42,8 +42,6 @@ p{margin:0}
 .masthead nav{margin-left:auto}
 .spread{position:relative}
 .menu-btn{display:none}
-.lang{position:absolute;z-index:3;top:32px;right:var(--gutter);border:0;background:none;padding:4px 0;font:500 15px/1 var(--text);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:rgba(255,255,255,.6)}
-.lang:hover{text-decoration-color:#fff}
 .lede{margin-top:auto}
 .lede h1{font-size:clamp(52px, 6.4vw, 92px);line-height:.98}
 .lede p{margin-top:22px;font-size:19px;color:var(--ink-2);max-width:34ch}
@@ -210,7 +208,6 @@ footer p{max-width:70ch}
   .breakdown{padding-bottom:10px}
   .masthead{position:absolute;z-index:2;top:0;left:0;right:0;padding:18px var(--gutter);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
   .masthead nav{display:none}
-  .lang{top:16px;right:calc(var(--gutter) + 76px)}
   .menu-btn{display:block;border:0;background:none;padding:4px 0;font:500 15px/1 var(--text);color:inherit;text-shadow:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:rgba(255,255,255,.6)}
   .masthead.is-open nav{display:block;position:absolute;top:100%;left:0;right:0;margin:0;background:var(--paper);color:var(--ink);text-shadow:none;padding:4px var(--gutter) 20px;border-bottom:1px solid var(--rule)}
   .masthead.is-open nav ul{flex-direction:column;gap:0;border-top:1px solid var(--rule)}

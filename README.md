@@ -19,7 +19,6 @@ index.html        the page
 css/style.css     all styles (design tokens are CSS variables at the top)
 js/menu.js        the Menu button on phones
 js/config.js      site settings: where requests are sent, Messenger and Viber links
-js/i18n.js        English / Filipino switch and the Filipino text
 js/booking.js     booking widget: dates, villa, guests, availability, extras, all-in price, request + confirmation
 favicon.svg       tab icon (a star: "tala" means star); apple-touch-icon.png is the 180px copy for phones
 PRODUCT.md        who the site is for and what it must do
@@ -38,13 +37,10 @@ The chosen dates, villa and guests are kept in the address (`?in=2027-01-16&out=
 - **formEndpoint**: paste a [Formspree](https://formspree.io) form endpoint (or any URL that accepts a JSON POST) to receive real requests by email. Left empty, the form is a demo and nothing is sent.
 - **messenger** / **viber**: your Facebook Page username and Viber number. Each fills in a "Rather ask first?" link near the bottom of the page. Left empty, the links stay hidden.
 
+
 ## Link previews
 
 The page has Open Graph and Twitter tags, so a shared link shows a title, description and the lagoon photo in Messenger, Facebook, Viber and X. Once the site is live, add `<meta property="og:url" content="https://your-address/">` to the `<head>` with your real address.
-
-## Languages
-
-The toggle at the top right switches between English and Filipino, and the browser remembers the choice. English text lives in `index.html`; Filipino text is in `js/i18n.js` (page copy) and `js/booking.js` (booking messages).
 
 ## Publish on GitHub Pages
 

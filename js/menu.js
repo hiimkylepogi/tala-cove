@@ -4,11 +4,9 @@
   const btn = document.getElementById("menuBtn");
   const nav = document.getElementById("mainNav");
   const masthead = btn.closest(".masthead");
-  const LABEL = { en: ["Menu", "Close"], fil: ["Menu", "Isara"] };
-  const lang = () => document.documentElement.lang === "fil" ? "fil" : "en";
   const isOpen = () => btn.getAttribute("aria-expanded") === "true";
 
-  function label() { btn.textContent = LABEL[lang()][isOpen() ? 1 : 0]; }
+  function label() { btn.textContent = isOpen() ? "Close" : "Menu"; }
 
   function setOpen(open, returnFocus) {
     btn.setAttribute("aria-expanded", String(open));
@@ -24,6 +22,5 @@
   document.addEventListener("click", e => { if (isOpen() && !masthead.contains(e.target)) setOpen(false, false); });
   // Close if the screen is widened past the phone layout while open.
   matchMedia("(min-width: 961px)").addEventListener("change", e => { if (e.matches && isOpen()) setOpen(false, false); });
-  document.addEventListener("tc:lang", label);
   label();
 })();

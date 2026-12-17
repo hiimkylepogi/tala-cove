@@ -11,81 +11,43 @@
   const peso = n => "₱" + Math.round(n).toLocaleString("en-PH");
   const $ = id => document.getElementById(id);
 
-  /* ---------- Text in both languages ---------- */
-  const STR = {
-    en: {
-      defaultMsg: "Nothing is charged. We confirm by email within a day.",
-      chooseBoth: "Choose both dates to see your total.",
-      tomorrow: "Arrival needs to be tomorrow or later.",
-      after: "Your leaving date needs to be after your arrival.",
-      minNights: "Stays start at two nights, because of the boat.",
-      maxNights: "For stays over two weeks, email us and we'll set a rate.",
-      yourTotal: "Your total",
-      nightsIncl: n => `${n} nights, everything included`,
-      service: "Service charge 10%",
-      vat: "VAT 12%",
-      totalFor: g => g === "1" ? "Total for one" : "Total for two",
-      free: (n, v) => n === 1 ? `Only one ${NAMES[v]} is still free for these nights.` : `${n} of ${INVENTORY[v]} ${PLURAL[v]} are free for these nights.`,
-      full: (v, date, alt) => `Every ${NAMES[v]} is taken on ${date}.` + (alt ? ` The ${NAMES[alt]} is free for these dates.` : " Try moving your dates."),
-      rowFree: n => `${n} free for your dates`,
-      rowFull: "Full for your dates",
-      rowAll: n => `${n} in the cove`,
-      summary: (v, a, b) => `${NAMES[v]}, ${a} to ${b}.`,
-      nameErr: "Add your names so we know who's coming.",
-      emailErr: "That email doesn't look complete. Check it and try again.",
-      sending: "Sending…",
-      sendFail: "We couldn't send that. Check your connection and try again. Nothing was charged.",
-      extraNames: { reef: "the reef trip", massage: "the deck massage", dinner: "the sunset dinner" },
-      and: " and ",
-      confirm: c => `${NAMES[c.villa]} for ${c.guests === "1" ? "one" : "two"}, ${c.a} to ${c.b} (${c.nights} nights)` +
-        (c.extras ? `, with ${c.extras}` : "") +
-        `, ${c.total} all in. We'll email ${c.email} within a day to confirm. Nothing is charged until then.`,
-      ref: "Reference",
-      contact: links => `Rather ask first? Message us on ${links}.`,
-      shareText: (v, a, b, total) => `Tala Cove: ${NAMES[v]}, ${a} to ${b}, ${total} all in.`,
-      copied: "Link copied. Paste it anywhere.",
-      copyFail: "Copy the link from your browser's address bar.",
-      or: " or ",
-      locale: "en-PH"
-    },
-    fil: {
-      defaultMsg: "Walang sinisingil. Kukumpirmahin namin sa email sa loob ng isang araw.",
-      chooseBoth: "Pumili ng dalawang petsa para makita ang total.",
-      tomorrow: "Dapat bukas o pagkatapos ang dating.",
-      after: "Dapat pagkatapos ng dating ang alis.",
-      minNights: "Dalawang gabi ang pinakamaikling stay, dahil sa bangka.",
-      maxNights: "Para sa stay na lampas dalawang linggo, mag-email sa amin at bibigyan namin kayo ng presyo.",
-      yourTotal: "Inyong total",
-      nightsIncl: n => `${n} gabi, kasama na ang lahat`,
-      service: "Service charge 10%",
-      vat: "VAT 12%",
-      totalFor: g => g === "1" ? "Total para sa isa" : "Total para sa dalawa",
-      free: (n, v) => n === 1 ? `Isang ${NAMES[v]} na lang ang bakante sa mga gabing ito.` : `${n} sa ${INVENTORY[v]} na ${NAMES[v]} ang bakante sa mga gabing ito.`,
-      full: (v, date, alt) => `Puno ang lahat ng ${NAMES[v]} sa ${date}.` + (alt ? ` Bakante ang ${NAMES[alt]} sa mga petsang ito.` : " Subukang ilipat ang petsa."),
-      rowFree: n => `${n} bakante sa inyong petsa`,
-      rowFull: "Puno sa inyong petsa",
-      rowAll: n => `${n} sa cove`,
-      summary: (v, a, b) => `${NAMES[v]}, ${a} hanggang ${b}.`,
-      nameErr: "Ilagay ang pangalan ninyo para alam namin kung sino ang darating.",
-      emailErr: "Mukhang kulang ang email. Pakitingnan at subukan ulit.",
-      sending: "Ipinapadala…",
-      sendFail: "Hindi namin ito naipadala. Tingnan ang inyong koneksyon at subukan ulit. Walang sinisingil.",
-      extraNames: { reef: "ang biyahe sa reef", massage: "ang masahe sa deck", dinner: "ang hapunan sa paglubog ng araw" },
-      and: " at ",
-      confirm: c => `${NAMES[c.villa]} para sa ${c.guests === "1" ? "isa" : "dalawa"}, ${c.a} hanggang ${c.b} (${c.nights} gabi)` +
-        (c.extras ? `, kasama ${c.extras}` : "") +
-        `, ${c.total} lahat-lahat. Mag-e-email kami sa ${c.email} sa loob ng isang araw para kumpirmahin. Walang sinisingil hangga't hindi pa iyon.`,
-      ref: "Reference",
-      contact: links => `Gusto munang magtanong? I-message kami sa ${links}.`,
-      shareText: (v, a, b, total) => `Tala Cove: ${NAMES[v]}, ${a} hanggang ${b}, ${total} lahat-lahat.`,
-      copied: "Nakopya na ang link. I-paste kahit saan.",
-      copyFail: "Kopyahin ang link sa address bar ng inyong browser.",
-      or: " o ",
-      locale: "fil-PH"
-    }
+  /* ---------- Text ---------- */
+  const TEXT = {
+    defaultMsg: "Nothing is charged. We confirm by email within a day.",
+    chooseBoth: "Choose both dates to see your total.",
+    tomorrow: "Arrival needs to be tomorrow or later.",
+    after: "Your leaving date needs to be after your arrival.",
+    minNights: "Stays start at two nights, because of the boat.",
+    maxNights: "For stays over two weeks, email us and we'll set a rate.",
+    yourTotal: "Your total",
+    nightsIncl: n => `${n} nights, everything included`,
+    service: "Service charge 10%",
+    vat: "VAT 12%",
+    totalFor: g => g === "1" ? "Total for one" : "Total for two",
+    free: (n, v) => n === 1 ? `Only one ${NAMES[v]} is still free for these nights.` : `${n} of ${INVENTORY[v]} ${PLURAL[v]} are free for these nights.`,
+    full: (v, date, alt) => `Every ${NAMES[v]} is taken on ${date}.` + (alt ? ` The ${NAMES[alt]} is free for these dates.` : " Try moving your dates."),
+    rowFree: n => `${n} free for your dates`,
+    rowFull: "Full for your dates",
+    rowAll: n => `${n} in the cove`,
+    summary: (v, a, b) => `${NAMES[v]}, ${a} to ${b}.`,
+    nameErr: "Add your names so we know who's coming.",
+    emailErr: "That email doesn't look complete. Check it and try again.",
+    sending: "Sending…",
+    sendFail: "We couldn't send that. Check your connection and try again. Nothing was charged.",
+    extraNames: { reef: "the reef trip", massage: "the deck massage", dinner: "the sunset dinner" },
+    and: " and ",
+    confirm: c => `${NAMES[c.villa]} for ${c.guests === "1" ? "one" : "two"}, ${c.a} to ${c.b} (${c.nights} nights)` +
+      (c.extras ? `, with ${c.extras}` : "") +
+      `, ${c.total} all in. We'll email ${c.email} within a day to confirm. Nothing is charged until then.`,
+    ref: "Reference",
+    contact: links => `Rather ask first? Message us on ${links}.`,
+    shareText: (v, a, b, total) => `Tala Cove: ${NAMES[v]}, ${a} to ${b}, ${total} all in.`,
+    copied: "Link copied. Paste it anywhere.",
+    copyFail: "Copy the link from your browser's address bar.",
+    or: " or ",
+    locale: "en-PH"
   };
-  const lang = () => document.documentElement.lang === "fil" ? "fil" : "en";
-  const t = (key, ...args) => { const v = STR[lang()][key]; return typeof v === "function" ? v(...args) : v; };
+  const t = (key, ...args) => { const v = TEXT[key]; return typeof v === "function" ? v(...args) : v; };
   const listJoin = items => items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + t("and") + items[items.length - 1];
 
   const checkin = $("checkin"), checkout = $("checkout"), villa = $("villa"), guests = $("guests");
@@ -336,12 +298,11 @@
         checkout: iso(quote.b),
         nights: quote.nights,
         guests: Number(guests.value),
-        extras: extras.map(k => STR.en.extraNames[k].replace(/^the /, "")).join(", ") || "none",
+        extras: extras.map(k => TEXT.extraNames[k].replace(/^the /, "")).join(", ") || "none",
         total: peso(total),
         name: name.value.trim(),
         email: email.value.trim(),
-        note: $("note").value.trim(),
-        language: lang()
+        note: $("note").value.trim()
       };
       try {
         const res = await fetch(CFG.formEndpoint, {
@@ -393,13 +354,6 @@
     el.hidden = links.length === 0;
     if (links.length) el.innerHTML = t("contact", links.join(t("or")));
   }
-
-  document.addEventListener("tc:lang", () => {
-    compute();
-    if (!requestForm.hidden && quote && !requestMsg.classList.contains("msg--error")) requestMsg.textContent = summary();
-    if (lastConfirm && !confirmBox.hidden) renderConfirm();
-    renderContact();
-  });
 
   renderContact();
   compute();

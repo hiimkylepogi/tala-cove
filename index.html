@@ -30,41 +30,40 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#booking" data-i18n="skip">Skip to booking</a>
+<a class="skip" href="#booking">Skip to booking</a>
 
 <header class="spread">
-  <button class="lang" type="button" id="langToggle" lang="fil">Filipino</button>
   <div class="spread__text">
     <div class="masthead">
       <a class="wordmark" href="#top" id="top">TALA COVE</a>
       <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
       <nav aria-label="Main" id="mainNav">
         <ul>
-          <li><a href="#cove" data-i18n="nav.cove">The cove</a></li>
-          <li><a href="#villas" data-i18n="nav.villas">Villas</a></li>
-          <li><a href="#boat" data-i18n="nav.boat">The boat</a></li>
-          <li><a href="#price" data-i18n="nav.price">Prices</a></li>
-          <li><a href="#faq" data-i18n="nav.faq">Questions</a></li>
+          <li><a href="#cove">The cove</a></li>
+          <li><a href="#villas">Villas</a></li>
+          <li><a href="#boat">The boat</a></li>
+          <li><a href="#price">Prices</a></li>
+          <li><a href="#faq">Questions</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="lede">
-      <h1 data-i18n="hero.h1">The cove<br>is yours<br>at dusk.</h1>
-      <p data-i18n="hero.p">Twelve villas on one beach. No day-trippers. The last day-boat leaves at four.</p>
+      <h1>The cove<br>is yours<br>at dusk.</h1>
+      <p>Twelve villas on one beach. No day-trippers. The last day-boat leaves at four.</p>
     </div>
 
     <section id="booking" aria-labelledby="booking-title">
-      <h2 id="booking-title" class="visually-hidden" data-i18n="book.title">Check your dates</h2>
+      <h2 id="booking-title" class="visually-hidden">Check your dates</h2>
 
       <form class="book" id="bookForm" novalidate>
         <div class="book__row pair">
           <div class="field">
-            <label for="checkin" data-i18n="label.checkin">Arrive</label>
+            <label for="checkin">Arrive</label>
             <input type="date" id="checkin" name="checkin" required>
           </div>
           <div class="field">
-            <label for="checkout" data-i18n="label.checkout">Leave</label>
+            <label for="checkout">Leave</label>
             <input type="date" id="checkout" name="checkout" required>
           </div>
         </div>
@@ -78,10 +77,10 @@
             </select>
           </div>
           <div class="field">
-            <label for="guests" data-i18n="label.guests">Guests</label>
+            <label for="guests">Guests</label>
             <select id="guests" name="guests">
-              <option value="2" selected data-i18n="opt.guests2">2 adults</option>
-              <option value="1" data-i18n="opt.guests1">1 adult</option>
+              <option value="2" selected>2 adults</option>
+              <option value="1">1 adult</option>
             </select>
           </div>
         </div>
@@ -93,71 +92,71 @@
           <span class="total__sum num" id="totalSum">₱121,229</span>
         </div>
         <details class="breakdown">
-          <summary data-i18n="breakdown.summary">See how this adds up</summary>
+          <summary>See how this adds up</summary>
           <dl class="num" id="breakdown"></dl>
         </details>
 
         <button class="btn" type="submit" id="holdBtn">
-          <span data-i18n="hold">Hold these nights</span><span class="btn__arrow" aria-hidden="true">→</span>
+          <span>Hold these nights</span><span class="btn__arrow" aria-hidden="true">→</span>
         </button>
         <p class="msg" id="bookMsg" role="status">Nothing is charged. We confirm by email within a day.</p>
-        <button class="linkbtn share" type="button" id="shareBtn" data-i18n="share">Share these dates</button>
+        <button class="linkbtn share" type="button" id="shareBtn">Share these dates</button>
       </form>
 
       <form class="request" id="requestForm" hidden novalidate>
         <div class="book">
           <div class="book__row">
             <div class="field">
-              <label for="name" data-i18n="label.name">Your names</label>
-              <input type="text" id="name" name="name" autocomplete="name" required placeholder="Ana &amp; Miguel" data-i18n-attr="placeholder:ph.name">
+              <label for="name">Your names</label>
+              <input type="text" id="name" name="name" autocomplete="name" required placeholder="Ana &amp; Miguel">
             </div>
           </div>
           <div class="book__row">
             <div class="field">
-              <label for="email" data-i18n="label.email">Email for the confirmation</label>
+              <label for="email">Email for the confirmation</label>
               <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com">
             </div>
           </div>
           <div class="book__row">
             <div class="field">
-              <label for="note" data-i18n="label.note">Anything we should know? <span>(optional)</span></label>
-              <textarea id="note" name="note" rows="2" placeholder="An anniversary, a dietary need, a late boat…" data-i18n-attr="placeholder:ph.note"></textarea>
+              <label for="note">Anything we should know? <span>(optional)</span></label>
+              <textarea id="note" name="note" rows="2" placeholder="An anniversary, a dietary need, a late boat…"></textarea>
             </div>
           </div>
         </div>
 
         <fieldset class="extras">
-          <legend data-i18n="extras.legend">Add to your stay <span>(optional)</span></legend>
+          <legend>Add to your stay <span>(optional)</span></legend>
           <label class="extra">
             <input type="checkbox" name="extra" value="reef">
-            <span class="extra__name"><span data-i18n="extra.reef">Private boat to the outer reefs</span><small data-i18n="extra.reef.sub">half a day, for two</small></span>
+            <span class="extra__name"><span>Private boat to the outer reefs</span><small>half a day, for two</small></span>
             <span class="extra__price num" data-extra-price="reef"></span>
           </label>
           <label class="extra">
             <input type="checkbox" name="extra" value="massage">
-            <span class="extra__name"><span data-i18n="extra.massage">Massage on your deck</span><small data-i18n="extra.massage.sub">60 minutes each, for two</small></span>
+            <span class="extra__name"><span>Massage on your deck</span><small>60 minutes each, for two</small></span>
             <span class="extra__price num" data-extra-price="massage"></span>
           </label>
           <label class="extra">
             <input type="checkbox" name="extra" value="dinner">
-            <span class="extra__name"><span data-i18n="extra.dinner">Sunset dinner on your deck</span><small data-i18n="extra.dinner.sub">one evening, for two</small></span>
+            <span class="extra__name"><span>Sunset dinner on your deck</span><small>one evening, for two</small></span>
             <span class="extra__price num" data-extra-price="dinner"></span>
           </label>
-          <p class="extras__note" data-i18n="extras.note">Service charge and VAT are already in these prices.</p>
+          <p class="extras__note">Service charge and VAT are already in these prices.</p>
         </fieldset>
 
         <div class="request__actions">
-          <button class="linkbtn" type="button" id="backBtn" data-i18n="back">Change dates</button>
-          <button class="btn" type="submit" id="sendBtn"><span data-i18n="send">Send request</span><span class="num" id="requestSum">₱121,229</span></button>
+          <button class="linkbtn" type="button" id="backBtn">Change dates</button>
+          <button class="btn" type="submit" id="sendBtn"><span>Send request</span><span class="num" id="requestSum">₱121,229</span></button>
         </div>
         <p class="msg" id="requestMsg" role="status"></p>
       </form>
 
       <div class="confirm" id="confirm" hidden tabindex="-1">
-        <h2 data-i18n="confirm.h2">Your nights are on hold.</h2>
+        <h2>Your nights are on hold.</h2>
         <p id="confirmText"></p>
         <p class="ref" id="confirmRef"></p>
-        <p class="demo-note" id="demoNote" data-i18n="confirm.demo">This is a design test: no request was actually sent.</p>
+        <p class="demo-note" id="demoNote">This is a design test: no request was actually sent.</p>
       </div>
     </section>
   </div>
@@ -169,7 +168,6 @@
                  https://images.unsplash.com/photo-1519485837477-db36b0c4ad7a?w=2000&q=78&auto=format&fit=crop 2000w"
          sizes="(max-width:960px) 100vw, 55vw"
          alt="From above: a bangka boat moored in a narrow turquoise channel between forested limestone banks."
-         data-i18n-attr="alt:alt.hero"
          fetchpriority="high">
   </figure>
 </header>
@@ -182,26 +180,25 @@
            srcset="https://images.unsplash.com/photo-1710104434425-6ae10f736622?w=800&q=72&auto=format&fit=crop 800w,
                    https://images.unsplash.com/photo-1710104434425-6ae10f736622?w=1600&q=76&auto=format&fit=crop 1600w"
            sizes="(max-width:960px) 100vw, 58vw" loading="lazy"
-           alt="Aerial view of a curved white-sand beach between dense forest and a shallow turquoise reef."
-           data-i18n-attr="alt:alt.cove">
-      <figcaption class="caption" data-i18n="cove.caption">One beach, one reef, one way in. Photo for illustration.</figcaption>
+           alt="Aerial view of a curved white-sand beach between dense forest and a shallow turquoise reef.">
+      <figcaption class="caption">One beach, one reef, one way in. Photo for illustration.</figcaption>
     </figure>
     <div class="cove__text">
-      <h2 id="cove-title" data-i18n="cove.h2">A whole cove, shared by twelve villas.</h2>
+      <h2 id="cove-title">A whole cove, shared by twelve villas.</h2>
       <div class="prose">
-        <p data-i18n="cove.p1">Tala Cove sits on the west side of Isla Malinaw, where the forest comes down to a beach about four hundred metres long. There is no road. Everyone arrives by the same boat, and the day-boats leave by four.</p>
-        <p data-i18n="cove.p2">We built twelve villas and stopped there. Each one faces west, over the water.</p>
+        <p>Tala Cove sits on the west side of Isla Malinaw, where the forest comes down to a beach about four hundred metres long. There is no road. Everyone arrives by the same boat, and the day-boats leave by four.</p>
+        <p>We built twelve villas and stopped there. Each one faces west, over the water.</p>
       </div>
       <dl class="facts">
-        <div><dt class="num">12</dt><dd data-i18n="fact.1">villas, and no more planned</dd></div>
-        <div><dt class="num">40 min</dt><dd data-i18n="fact.2">by boat from the mainland jetty</dd></div>
-        <div><dt class="num">4 pm</dt><dd data-i18n="fact.3">last day-boat out; after that, it's guests only</dd></div>
-        <div><dt class="num" data-i18n="fact.4t">Every</dt><dd data-i18n="fact.4">villa faces west, with a sunset view over the water</dd></div>
+        <div><dt class="num">12</dt><dd>villas, and no more planned</dd></div>
+        <div><dt class="num">40 min</dt><dd>by boat from the mainland jetty</dd></div>
+        <div><dt class="num">4 pm</dt><dd>last day-boat out; after that, it's guests only</dd></div>
+        <div><dt class="num">Every</dt><dd>villa faces west, with a sunset view over the water</dd></div>
       </dl>
       <div class="plan">
         <svg viewBox="0 0 480 220" role="img" aria-labelledby="planTitle planDesc">
-          <title id="planTitle" data-i18n="plan.title">Plan of the cove</title>
-          <desc id="planDesc" data-i18n="plan.desc">The beach curves in an arc. Four Shore Villas sit on the sand in the middle, five Tide Villas along the northern curve, and three Cliff Villas on the southern headland. All face west toward the water.</desc>
+          <title id="planTitle">Plan of the cove</title>
+          <desc id="planDesc">The beach curves in an arc. Four Shore Villas sit on the sand in the middle, five Tide Villas along the northern curve, and three Cliff Villas on the southern headland. All face west toward the water.</desc>
           <path d="M20 200 C 80 60, 400 60, 460 200" fill="none" stroke="#1c2422" stroke-width="1.2"/>
           <path d="M34 200 C 92 84, 388 84, 446 200" fill="none" stroke="#7a8b85" stroke-width="1" stroke-dasharray="3 4"/>
           <g fill="#1c2422">
@@ -217,18 +214,18 @@
             <text x="86" y="58">Tide ×5</text>
             <text x="240" y="48">Shore ×4</text>
             <text x="386" y="70">Cliff ×3</text>
-            <text x="200" y="200" fill="#56655f" data-i18n="plan.water">water · west · sunset</text>
+            <text x="200" y="200" fill="#56655f">water · west · sunset</text>
           </g>
         </svg>
-        <p class="caption" data-i18n="plan.caption">Villa plan for illustration.</p>
+        <p class="caption">Villa plan for illustration.</p>
       </div>
     </div>
   </section>
 
   <section class="section" id="villas" aria-labelledby="villas-title">
     <div class="villas__head">
-      <h2 id="villas-title" data-i18n="villas.h2">Three ways to stay, all for two.</h2>
-      <p class="prose" data-i18n="villas.p">Rates are per night for the villa, with breakfast for two and the boat both ways. Pick one and we'll carry it into your booking.</p>
+      <h2 id="villas-title">Three ways to stay, all for two.</h2>
+      <p class="prose">Rates are per night for the villa, with breakfast for two and the boat both ways. Pick one and we'll carry it into your booking.</p>
     </div>
     <ul class="villa-list">
       <li class="villa">
@@ -248,12 +245,12 @@
           </g>
         </svg>
         <h3>Shore Villa</h3>
-        <p class="villa__desc" data-i18n="villa.shore">On the sand, in the middle of the beach. A shaded deck, an outdoor shower, and the water about twenty steps away.<span>48 m² · king bed · sleeps 2</span></p>
+        <p class="villa__desc">On the sand, in the middle of the beach. A shaded deck, an outdoor shower, and the water about twenty steps away.<span>48 m² · king bed · sleeps 2</span></p>
         <div class="villa__price">
-          <p class="villa__rate num">₱18,500<small data-i18n="pernight">per night</small></p>
+          <p class="villa__rate num">₱18,500<small>per night</small></p>
           <p class="villa__avail" data-avail="shore"></p>
         </div>
-        <button class="villa__choose" type="button" data-villa="shore" aria-pressed="false" data-i18n="choose.shore">Choose Shore</button>
+        <button class="villa__choose" type="button" data-villa="shore" aria-pressed="false">Choose Shore</button>
       </li>
       <li class="villa">
         <svg class="villa__art" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
@@ -271,12 +268,12 @@
           </g>
         </svg>
         <h3>Tide Villa</h3>
-        <p class="villa__desc" data-i18n="villa.tide">On stilts at the northern curve, over the shallows at high tide. A ladder from the deck straight into the water.<span>56 m² · king bed · sleeps 2</span></p>
+        <p class="villa__desc">On stilts at the northern curve, over the shallows at high tide. A ladder from the deck straight into the water.<span>56 m² · king bed · sleeps 2</span></p>
         <div class="villa__price">
-          <p class="villa__rate num">₱24,600<small data-i18n="pernight">per night</small></p>
+          <p class="villa__rate num">₱24,600<small>per night</small></p>
           <p class="villa__avail" data-avail="tide"></p>
         </div>
-        <button class="villa__choose" type="button" data-villa="tide" aria-pressed="true" data-i18n="choose.tide">Choose Tide</button>
+        <button class="villa__choose" type="button" data-villa="tide" aria-pressed="true">Choose Tide</button>
       </li>
       <li class="villa">
         <svg class="villa__art" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
@@ -293,27 +290,26 @@
           </g>
         </svg>
         <h3>Cliff Villa</h3>
-        <p class="villa__desc" data-i18n="villa.cliff">Up on the southern headland, with a plunge pool at the edge and the whole cove below. A short climb, and the best of the sunset.<span>72 m² · king bed · plunge pool · sleeps 2</span></p>
+        <p class="villa__desc">Up on the southern headland, with a plunge pool at the edge and the whole cove below. A short climb, and the best of the sunset.<span>72 m² · king bed · plunge pool · sleeps 2</span></p>
         <div class="villa__price">
-          <p class="villa__rate num">₱32,000<small data-i18n="pernight">per night</small></p>
+          <p class="villa__rate num">₱32,000<small>per night</small></p>
           <p class="villa__avail" data-avail="cliff"></p>
         </div>
-        <button class="villa__choose" type="button" data-villa="cliff" aria-pressed="false" data-i18n="choose.cliff">Choose Cliff</button>
+        <button class="villa__choose" type="button" data-villa="cliff" aria-pressed="false">Choose Cliff</button>
       </li>
     </ul>
-    <p class="caption" data-i18n="villas.caption">Villa drawings and availability are illustrative.</p>
+    <p class="caption">Villa drawings and availability are illustrative.</p>
 
     <div class="night">
       <figure style="margin:0">
         <img src="https://images.unsplash.com/photo-1714572878219-d0d72a11e998?w=1100&q=76&auto=format&fit=crop" decoding="async"
-             alt="A plunge pool at night, lit by low lamps, with a dark sky still holding the last of the sunset."
-             data-i18n-attr="alt:alt.night">
-        <figcaption class="caption" data-i18n="night.caption">Cliff Villa pool, after dark. Photo for illustration.</figcaption>
+             alt="A plunge pool at night, lit by low lamps, with a dark sky still holding the last of the sunset.">
+        <figcaption class="caption">Cliff Villa pool, after dark. Photo for illustration.</figcaption>
       </figure>
       <div class="night__text">
-        <p class="pull" data-i18n="night.pull">No lobby, no buffet queue. Dinner comes to your deck, or you walk the beach to the kitchen.</p>
+        <p class="pull">No lobby, no buffet queue. Dinner comes to your deck, or you walk the beach to the kitchen.</p>
         <div class="prose">
-          <p data-i18n="night.p">Evenings are the point of the place. The kitchen cooks what came in on the morning boat: grilled fish, kinilaw, rice in banana leaf, mangoes. Tell us at breakfast where you'd like to eat, and we'll set a table there.</p>
+          <p>Evenings are the point of the place. The kitchen cooks what came in on the morning boat: grilled fish, kinilaw, rice in banana leaf, mangoes. Tell us at breakfast where you'd like to eat, and we'll set a table there.</p>
         </div>
       </div>
     </div>
@@ -321,19 +317,19 @@
 
   <section class="section boat" id="boat" aria-labelledby="boat-title">
     <div>
-      <h2 id="boat-title" data-i18n="boat.h2">Forty minutes by bangka.</h2>
+      <h2 id="boat-title">Forty minutes by bangka.</h2>
       <div class="prose">
-        <p data-i18n="boat.p">Our boat meets you at the mainland jetty and brings you across in about forty minutes. Bags go under the deck; life jackets go on. On a calm day you'll see the reef before you see the beach.</p>
+        <p>Our boat meets you at the mainland jetty and brings you across in about forty minutes. Bags go under the deck; life jackets go on. On a calm day you'll see the reef before you see the beach.</p>
       </div>
     </div>
     <table class="timetable">
-      <caption data-i18n="boat.caption">Daily boat, included in every stay. Times are illustrative.</caption>
-      <thead><tr><th scope="col" data-i18n="th.leaves">Leaves</th><th scope="col" data-i18n="th.from">From</th><th scope="col" data-i18n="th.arrives">Arrives</th></tr></thead>
+      <caption>Daily boat, included in every stay. Times are illustrative.</caption>
+      <thead><tr><th scope="col">Leaves</th><th scope="col">From</th><th scope="col">Arrives</th></tr></thead>
       <tbody>
-        <tr><td class="num">9:00</td><td data-i18n="td.jetty">Mainland jetty</td><td class="num" data-i18n="td.atcove1">9:40 at the cove</td></tr>
-        <tr><td class="num">13:00</td><td data-i18n="td.jetty">Mainland jetty</td><td class="num" data-i18n="td.atcove2">13:40 at the cove</td></tr>
-        <tr><td class="num">11:00</td><td data-i18n="td.cove">The cove</td><td class="num" data-i18n="td.atjetty1">11:40 at the jetty</td></tr>
-        <tr><td class="num">15:30</td><td data-i18n="td.cove">The cove</td><td class="num" data-i18n="td.atjetty2">16:10 at the jetty</td></tr>
+        <tr><td class="num">9:00</td><td>Mainland jetty</td><td class="num">9:40 at the cove</td></tr>
+        <tr><td class="num">13:00</td><td>Mainland jetty</td><td class="num">13:40 at the cove</td></tr>
+        <tr><td class="num">11:00</td><td>The cove</td><td class="num">11:40 at the jetty</td></tr>
+        <tr><td class="num">15:30</td><td>The cove</td><td class="num">16:10 at the jetty</td></tr>
       </tbody>
     </table>
   </section>
@@ -344,104 +340,102 @@
            srcset="https://images.unsplash.com/photo-1750015818289-77e5f3fdaab7?w=900&q=72&auto=format&fit=crop 900w,
                    https://images.unsplash.com/photo-1750015818289-77e5f3fdaab7?w=2000&q=76&auto=format&fit=crop 2000w"
            sizes="100vw" loading="lazy"
-           alt="Palm trees in silhouette against an orange and violet sunset sky over a dark beach."
-           data-i18n-attr="alt:alt.dusk">
+           alt="Palm trees in silhouette against an orange and violet sunset sky over a dark beach.">
     </figure>
     <div class="dusk__text">
       <div>
-        <h2 id="dusk-title" data-i18n="dusk.h2">Every villa faces the sunset.</h2>
-        <p class="prose" style="margin-top:24px" data-i18n="dusk.p">It's the one thing we planned the whole place around. At about six, the cove goes quiet, the water turns copper, and there's nowhere you have to be.</p>
+        <h2 id="dusk-title">Every villa faces the sunset.</h2>
+        <p class="prose" style="margin-top:24px">It's the one thing we planned the whole place around. At about six, the cove goes quiet, the water turns copper, and there's nowhere you have to be.</p>
       </div>
       <div>
-        <ul class="sunsets num" aria-label="Approximate sunset times" data-i18n-attr="aria-label:sunsets.label">
-          <li><span data-i18n="m.jan">January</span><b>5:52 pm</b></li>
-          <li><span data-i18n="m.apr">April</span><b>6:04 pm</b></li>
-          <li><span data-i18n="m.jul">July</span><b>6:14 pm</b></li>
-          <li><span data-i18n="m.oct">October</span><b>5:38 pm</b></li>
+        <ul class="sunsets num" aria-label="Approximate sunset times">
+          <li><span>January</span><b>5:52 pm</b></li>
+          <li><span>April</span><b>6:04 pm</b></li>
+          <li><span>July</span><b>6:14 pm</b></li>
+          <li><span>October</span><b>5:38 pm</b></li>
         </ul>
-        <p class="caption" data-i18n="sunsets.caption">Approximate local sunset times on the west coast.</p>
+        <p class="caption">Approximate local sunset times on the west coast.</p>
       </div>
     </div>
   </section>
 
   <section class="section price" id="price" aria-labelledby="price-title">
     <div>
-      <h2 id="price-title" data-i18n="price.h2">The price you see is the price.</h2>
-      <p class="prose" style="margin-top:24px" data-i18n="price.p">The total next to "Hold these nights" already includes the 10% service charge and 12% VAT. Nothing gets added at checkout.</p>
+      <h2 id="price-title">The price you see is the price.</h2>
+      <p class="prose" style="margin-top:24px">The total next to "Hold these nights" already includes the 10% service charge and 12% VAT. Nothing gets added at checkout.</p>
     </div>
     <div class="price__cols">
       <div>
-        <h3 data-i18n="price.inc">Included</h3>
+        <h3>Included</h3>
         <ul>
-          <li data-i18n="inc.1">The boat both ways, on the daily schedule</li>
-          <li data-i18n="inc.2">Breakfast for two, every morning</li>
-          <li data-i18n="inc.3">Kayaks, paddleboards and snorkel gear</li>
-          <li data-i18n="inc.4">Service charge and VAT</li>
+          <li>The boat both ways, on the daily schedule</li>
+          <li>Breakfast for two, every morning</li>
+          <li>Kayaks, paddleboards and snorkel gear</li>
+          <li>Service charge and VAT</li>
         </ul>
       </div>
       <div>
-        <h3 data-i18n="price.exc">Not included</h3>
+        <h3>Not included</h3>
         <ul>
-          <li data-i18n="exc.1">Lunch, dinner and drinks</li>
-          <li data-i18n="exc.2">Private boat trips to the outer reefs</li>
-          <li data-i18n="exc.3">Massages on the deck</li>
-          <li data-i18n="exc.4">Environmental fee paid at the jetty</li>
+          <li>Lunch, dinner and drinks</li>
+          <li>Private boat trips to the outer reefs</li>
+          <li>Massages on the deck</li>
+          <li>Environmental fee paid at the jetty</li>
         </ul>
-        <p class="caption" data-i18n="exc.note">You can add the reef trip, a deck massage or a sunset dinner when you send your request, with the price shown.</p>
+        <p class="caption">You can add the reef trip, a deck massage or a sunset dinner when you send your request, with the price shown.</p>
       </div>
     </div>
   </section>
 
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div>
-      <h2 id="faq-title" data-i18n="faq.h2">Before you ask.</h2>
-      <p class="caption" style="margin-top:24px" data-i18n="faq.caption">Policies and travel times are illustrative.</p>
+      <h2 id="faq-title">Before you ask.</h2>
+      <p class="caption" style="margin-top:24px">Policies and travel times are illustrative.</p>
     </div>
     <div class="faq__list">
       <details>
-        <summary data-i18n="faq.q1">How do we get to the jetty?</summary>
-        <div class="prose"><p data-i18n="faq.a1">Fly to the mainland airport, then it's about ninety minutes by road to the jetty. We can book a van to meet your flight: put your flight times in your request. Aim for the 9:00 or 13:00 boat.</p></div>
+        <summary>How do we get to the jetty?</summary>
+        <div class="prose"><p>Fly to the mainland airport, then it's about ninety minutes by road to the jetty. We can book a van to meet your flight: put your flight times in your request. Aim for the 9:00 or 13:00 boat.</p></div>
       </details>
       <details>
-        <summary data-i18n="faq.q2">What if the weather turns?</summary>
-        <div class="prose"><p data-i18n="faq.a2">The dry months are December to May. From June to November there's more rain, and when the coast guard stops boats for a storm, we don't sail either. If that happens, we move your dates at no charge, or refund the nights you couldn't reach us.</p></div>
+        <summary>What if the weather turns?</summary>
+        <div class="prose"><p>The dry months are December to May. From June to November there's more rain, and when the coast guard stops boats for a storm, we don't sail either. If that happens, we move your dates at no charge, or refund the nights you couldn't reach us.</p></div>
       </details>
       <details>
-        <summary data-i18n="faq.q3">Can we cancel?</summary>
-        <div class="prose"><p data-i18n="faq.a3">Nothing is charged until we confirm by email. After that, you can cancel free of charge up to 14 days before you arrive. Closer than that, we keep the first night.</p></div>
+        <summary>Can we cancel?</summary>
+        <div class="prose"><p>Nothing is charged until we confirm by email. After that, you can cancel free of charge up to 14 days before you arrive. Closer than that, we keep the first night.</p></div>
       </details>
       <details>
-        <summary data-i18n="faq.q4">Can we bring children?</summary>
-        <div class="prose"><p data-i18n="faq.a4">Every villa is built for two adults, with no room for an extra bed, so stays are for one or two adults only.</p></div>
+        <summary>Can we bring children?</summary>
+        <div class="prose"><p>Every villa is built for two adults, with no room for an extra bed, so stays are for one or two adults only.</p></div>
       </details>
       <details>
-        <summary data-i18n="faq.q5">Is there Wi-Fi and power?</summary>
-        <div class="prose"><p data-i18n="faq.a5">Power comes from solar panels with a backup generator, and stays on all night. Wi-Fi works in the kitchen, not in the villas. Most guests end up glad of that.</p></div>
+        <summary>Is there Wi-Fi and power?</summary>
+        <div class="prose"><p>Power comes from solar panels with a backup generator, and stays on all night. Wi-Fi works in the kitchen, not in the villas. Most guests end up glad of that.</p></div>
       </details>
       <details>
-        <summary data-i18n="faq.q6">Can the kitchen cook for our diet?</summary>
-        <div class="prose"><p data-i18n="faq.a6">Yes. Vegetarian, no pork, no shellfish, allergies: write it in your request, and the kitchen plans the morning boat's shopping around it.</p></div>
+        <summary>Can the kitchen cook for our diet?</summary>
+        <div class="prose"><p>Yes. Vegetarian, no pork, no shellfish, allergies: write it in your request, and the kitchen plans the morning boat's shopping around it.</p></div>
       </details>
     </div>
   </section>
 
   <section class="close" aria-labelledby="close-title">
-    <h2 id="close-title" data-i18n="close.h2">Pick your nights. We'll hold the cove.</h2>
+    <h2 id="close-title">Pick your nights. We'll hold the cove.</h2>
     <div>
-      <p class="prose" style="margin-bottom:20px" data-i18n="close.p">Stays start at two nights. Nothing is charged until we confirm by email.</p>
-      <a class="btn" href="#booking" id="closeCta"><span data-i18n="close.cta">Check your dates</span><span class="btn__arrow" aria-hidden="true">↑</span></a>
+      <p class="prose" style="margin-bottom:20px">Stays start at two nights. Nothing is charged until we confirm by email.</p>
+      <a class="btn" href="#booking" id="closeCta"><span>Check your dates</span><span class="btn__arrow" aria-hidden="true">↑</span></a>
       <p class="contact" id="contact" hidden></p>
     </div>
   </section>
 </main>
 
 <footer>
-  <p data-i18n="foot.1">Tala Cove and Isla Malinaw are fictional, made for a design test. Villa rates, times, availability and the plan are illustrative.</p>
-  <p data-i18n="foot.2">Photos on <a href="https://unsplash.com">Unsplash</a>: <a href="https://unsplash.com/photos/ZOIXPYfommc">Cris Tagupa</a>, <a href="https://unsplash.com/photos/5DJogaWEUH4">Jarno Colijn</a>, <a href="https://unsplash.com/photos/uvBRncKJcv0">Jerry Kavan</a>, <a href="https://unsplash.com/photos/0Chryh2ALKU">Bernd Dittrich</a>.</p>
+  <p>Tala Cove and Isla Malinaw are fictional, made for a design test. Villa rates, times, availability and the plan are illustrative.</p>
+  <p>Photos on <a href="https://unsplash.com">Unsplash</a>: <a href="https://unsplash.com/photos/ZOIXPYfommc">Cris Tagupa</a>, <a href="https://unsplash.com/photos/5DJogaWEUH4">Jarno Colijn</a>, <a href="https://unsplash.com/photos/uvBRncKJcv0">Jerry Kavan</a>, <a href="https://unsplash.com/photos/0Chryh2ALKU">Bernd Dittrich</a>.</p>
 </footer>
 
 <script src="js/config.js" defer></script>
-<script src="js/i18n.js" defer></script>
 <script src="js/booking.js" defer></script>
 <script src="js/menu.js" defer></script>
 </body>
