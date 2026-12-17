@@ -228,6 +228,17 @@ footer p{max-width:70ch}
   .book{animation-delay:.22s}
   @keyframes reveal{from{clip-path:inset(100% 0 0 0);transform:scale(1.06)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* Scroll reveals (js/reveal.js adds .reveal only below the fold) */
+  .reveal--photo{overflow:hidden}
+  .reveal--photo img{transition:clip-path 1.4s var(--ease-out),transform 1.4s var(--ease-out)}
+  .reveal--photo:not(.is-in) img{clip-path:inset(100% 0 0 0);transform:scale(1.06)}
+  .reveal--text{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+  .reveal--text.reveal--late{transition-delay:.12s}
+  .reveal--text:not(.is-in){opacity:0;transform:translateY(14px)}
+}
+@media print{
+  .reveal--photo img,.reveal--text{clip-path:none!important;transform:none!important;opacity:1!important}
 }
 
 /* ---------- Narrow screens ---------- */

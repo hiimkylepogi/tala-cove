@@ -117,6 +117,9 @@ Asymmetric two-column spreads on a 12-part split (7/5 or 5/7, or 45/55 for the o
 ## Elevation & Depth
 Flat. There are no shadows; depth comes only from photography against paper. Separation is always a 1px ink rule.
 
+## Motion
+Quiet and one-time. On load, the opening photo unveils from the bottom while settling from a 6% zoom (1.4s), and the headline, standfirst and booking rise 14px into place. Further down, the cove, night and dusk photos unveil the same way as they scroll into view, and each section heading rises in, with the line after it 0.12s behind. Every reveal plays once; nothing replays on scrolling back. The booking form, prices and lists never move. There is no parallax. With reduced motion, or without JavaScript, everything is simply there.
+
 ## Shapes
 Square corners (0px) on every element. Rules are the only form language: full-width 1px lines for structure, and a dashed Karst line in illustrations.
 
