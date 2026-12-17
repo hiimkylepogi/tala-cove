@@ -1,0 +1,13 @@
+# Impeccable runtime folders (keep design.json and surfaces/)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/sketches/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/config.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

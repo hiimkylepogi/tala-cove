@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: Tala Cove",
+  "extensions": {
+    "colorMeta": {
+      "limestone-paper": { "role": "neutral", "displayName": "Limestone Paper", "canonical": "#f4f1ea" },
+      "ink": { "role": "primary", "displayName": "Ink", "canonical": "#1c2422" },
+      "dusk": { "role": "primary", "displayName": "Dusk", "canonical": "#c8693a" },
+      "dusk-ink": { "role": "primary", "displayName": "Dusk Ink", "canonical": "#a5502a" },
+      "karst-text": { "role": "neutral", "displayName": "Karst Text", "canonical": "#56655f" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Opening headline only." },
+      "headline": { "displayName": "Headline", "purpose": "One per section." },
+      "body": { "displayName": "Body", "purpose": "Copy, controls." },
+      "label": { "displayName": "Label", "purpose": "Field labels and captions." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "All transitions." },
+      { "name": "opening-reveal", "value": "clip-path inset(100% 0 0 0) to inset(0), 1.4s", "purpose": "The opening photo reveals once on load; disabled under reduced motion." }
+    ],
+    "breakpoints": [ { "name": "stack", "value": "960px" }, { "name": "narrow", "value": "520px" } ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Full-width ink bar for the one primary action.",
+      "html": "<button class=\"ds-btn\"><span>Hold these nights</span><span>→</span></button>",
+      "css": ".ds-btn{display:flex;justify-content:space-between;width:320px;border:0;background:#1c2422;color:#f4f1ea;font:600 17px Figtree,system-ui,sans-serif;padding:19px 22px;cursor:pointer}.ds-btn:hover{background:#0d1312}.ds-btn:focus-visible{outline:2px solid #c8693a;outline-offset:3px}.ds-btn:active{background:#000}"
+    },
+    {
+      "name": "Outline Button", "kind": "button", "refersTo": "button-outline",
+      "description": "Secondary choice, fills when pressed.",
+      "html": "<button class=\"ds-out\" aria-pressed=\"false\">Choose Tide</button>",
+      "css": ".ds-out{border:1px solid #1c2422;background:transparent;color:#1c2422;font:600 15px Figtree,system-ui,sans-serif;padding:12px 18px;cursor:pointer}.ds-out:hover,.ds-out[aria-pressed=true]{background:#1c2422;color:#f4f1ea}.ds-out:focus-visible{outline:2px solid #c8693a;outline-offset:3px}"
+    },
+    {
+      "name": "Ruled Booking Rows", "kind": "input", "refersTo": "field",
+      "description": "Signature: booking fields set as ruled margin notes.",
+      "html": "<div class=\"ds-rows\"><label class=\"ds-f\"><span>Arrive</span><input value=\"Sat 14 Feb\"></label><label class=\"ds-f\"><span>Leave</span><input value=\"Wed 18 Feb\"></label></div>",
+      "css": ".ds-rows{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #1c2422;border-bottom:1px solid #1c2422;background:#f4f1ea;width:420px}.ds-f{display:flex;flex-direction:column;padding:12px 0 10px;font:400 13px Figtree,system-ui,sans-serif;color:#56655f}.ds-f+.ds-f{padding-left:18px;border-left:1px solid #1c2422}.ds-f input{border:0;background:transparent;font:500 18px Figtree,system-ui,sans-serif;color:#1c2422;padding:4px 0}.ds-f input:focus-visible{outline:none;box-shadow:inset 0 -2px 0 #c8693a}"
+    },
+    {
+      "name": "Ruled Facts", "kind": "custom",
+      "description": "Figures in Gloock beside a short explanation, separated by ink rules.",
+      "html": "<dl class=\"ds-facts\"><div><dt>12</dt><dd>villas, and no more planned</dd></div><div><dt>40 min</dt><dd>by boat from the jetty</dd></div></dl>",
+      "css": ".ds-facts{margin:0;border-top:1px solid #1c2422;width:420px;background:#f4f1ea}.ds-facts div{display:grid;grid-template-columns:minmax(4.6em,auto) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid #1c2422;align-items:baseline}.ds-facts dt{font:400 30px/1 Gloock,Georgia,serif;white-space:nowrap;color:#1c2422}.ds-facts dd{margin:0;font:400 16px Figtree,system-ui,sans-serif;color:#3a4542}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Slow Feature",
+    "overview": "Tala Cove reads like a long-form travel magazine feature about one place. Photography carries the desire; a single serif voice at magazine scale carries the story; everything else is set quietly on limestone paper and separated by hairline ink rules. Booking is not a widget dropped on top of the page: it is typeset like the article's margin notes, ruled rows of dates, villa and guests with the total written out.",
+    "keyCharacteristics": ["Limestone paper ground with ink type and 1px ink rules", "Gloock display serif at magazine scale, Figtree for everything else", "Full-height and full-width photography, always captioned", "One dusk accent, used only for focus and selected states", "Square corners everywhere"],
+    "rules": [
+      { "name": "The One Dusk Rule", "body": "Dusk marks attention (focus, caret, selection), never decoration or large fields.", "section": "colors" },
+      { "name": "The Numbers Are Set Rule", "body": "Every price, time and count uses tabular lining numerals.", "section": "typography" }
+    ],
+    "dos": ["Do separate everything with 1px ink (#1c2422) rules.", "Do caption every photo and say when it is illustrative.", "Do show the all-in price (10% service charge + 12% VAT) wherever a total appears."],
+    "donts": ["Don't use rounded corners, cards, or shadows.", "Don't use Dusk (#c8693a) for text on paper; use Dusk Ink (#a5502a).", "Don't put kickers or eyebrow labels above headings."]
+  }
+}
