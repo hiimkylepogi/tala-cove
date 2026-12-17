@@ -45,6 +45,12 @@
     copied: "Link copied. Paste it anywhere.",
     copyFail: "Copy the link from your browser's address bar.",
     or: " or ",
+    calTitle: v => `Tala Cove: ${NAMES[v]}`,
+    calBody: c => `Request ${c.ref}, waiting for our confirmation by email.\n` +
+      `${NAMES[c.villa]} for ${c.guests === "1" ? "one" : "two"}, ${c.nights} nights, ${c.total} all in.` +
+      (c.extras ? `\nWith ${c.extras}.` : "") +
+      `\nThe boat leaves the mainland jetty at 9:00 and 13:00, and the cove at 11:00 and 15:30.`,
+    calPlace: "Tala Cove, Isla Malinaw",
     locale: "en-PH"
   };
   const t = (key, ...args) => { const v = TEXT[key]; return typeof v === "function" ? v(...args) : v; };
@@ -265,6 +271,34 @@
     field.focus();
   }
 
+  /* ---------- Calendar file (.ics) ----------
+     All-day, from arrival through the leaving day, so both boat days show. */
+  const icsDate = d => iso(d).replace(/-/g, "");
+  const icsText = v => String(v).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const icsFold = line => {
+    const out = [];
+    for (let i = 0; i < line.length; i += 60) out.push((i ? " " : "") + line.slice(i, i + 60));
+    return out.join("\r\n");
+  };
+  function calendarFile(c) {
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+    const extras = listJoin(c.extras.map(k => t("extraNames")[k]));
+    return [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tala Cove//Booking//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${c.ref}@tala-cove`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;VALUE=DATE:${icsDate(c.a)}`,
+      `DTEND;VALUE=DATE:${icsDate(addDays(c.b, 1))}`,
+      `SUMMARY:${icsText(t("calTitle", c.villa))}`,
+      `LOCATION:${icsText(t("calPlace"))}`,
+      `DESCRIPTION:${icsText(t("calBody", { ...c, total: peso(c.total), extras }))}`,
+      "TRANSP:TRANSPARENT",
+      "END:VEVENT", "END:VCALENDAR"
+    ].map(icsFold).join("\r\n") + "\r\n";
+  }
+  let calURL = null;
+
   function renderConfirm() {
     const c = lastConfirm;
     $("confirmText").textContent = t("confirm", {
@@ -272,6 +306,12 @@
       extras: listJoin(c.extras.map(k => t("extraNames")[k])), total: peso(c.total), email: c.email
     });
     $("confirmRef").textContent = t("ref") + " " + c.ref;
+    if (calURL) URL.revokeObjectURL(calURL);
+    calURL = URL.createObjectURL(new Blob([calendarFile(c)], { type: "text/calendar;charset=utf-8" }));
+    const cal = $("calLink");
+    cal.href = calURL;
+    cal.download = `tala-cove-${c.ref}.ics`;
+    cal.hidden = false;
   }
 
   requestForm.addEventListener("submit", async e => {
@@ -285,8 +325,10 @@
     const ref = "TC-" + Math.random().toString(36).slice(2, 7).toUpperCase();
     const extras = chosenExtras();
     const total = grandTotal();
+    // A filled-in spam trap means a bot: show the usual confirmation, send nothing.
+    const isBot = $("hpField").value !== "";
 
-    if (CFG.formEndpoint) {
+    if (CFG.formEndpoint && !isBot) {
       sendBtn.disabled = true;
       requestMsg.textContent = t("sending");
       requestMsg.classList.remove("msg--error");
@@ -302,7 +344,8 @@
         total: peso(total),
         name: name.value.trim(),
         email: email.value.trim(),
-        note: $("note").value.trim()
+        note: $("note").value.trim(),
+        _gotcha: $("hpField").value
       };
       try {
         const res = await fetch(CFG.formEndpoint, {

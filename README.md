@@ -21,6 +21,7 @@ js/menu.js        the Menu button on phones
 js/config.js      site settings: where requests are sent, Messenger and Viber links, guestbook entries
 js/guestbook.js   swaps the labelled example quotes for real ones from config.js
 js/booking.js     booking widget: dates, villa, guests, availability, extras, all-in price, request + confirmation
+404.html          "page not found" page; GitHub Pages serves it for any missing address
 favicon.svg       tab icon (a star: "tala" means star); apple-touch-icon.png is the 180px copy for phones
 PRODUCT.md        who the site is for and what it must do
 DESIGN.md         the design system ("The Slow Feature")
@@ -33,16 +34,23 @@ The booking widget validates dates (a 2–14 night stay starting tomorrow or lat
 
 The chosen dates, villa and guests are kept in the address (`?in=2027-01-16&out=2027-01-20&villa=tide&guests=2`), so a refresh keeps them and a shared link opens the same quote. "Share these dates" opens the phone's share sheet, or copies the link on a computer.
 
+After a request is sent, "Add these nights to your calendar" downloads an all-day event (an `.ics` file, which works with Google, Apple and Outlook calendars). It runs from arrival through the leaving day, with the reference, the total and the boat times.
+
+The request form has a hidden spam trap (a "honeypot" field named `_gotcha`). People never see it, and keyboard users skip past it. A bot that fills it in sees the usual confirmation, but nothing is sent.
+
+Booking needs JavaScript. With it turned off, the form is hidden and a short note in its place explains why.
+
 ## Settings (js/config.js)
 
 - **formEndpoint**: paste a [Formspree](https://formspree.io) form endpoint (or any URL that accepts a JSON POST) to receive real requests by email. Left empty, the form is a demo and nothing is sent.
+  The request's `email` field is the guest's address, so in Gmail, Reply goes straight to the guest. To also email the guest an automatic "we got your request" reply, turn on Formspree's **Auto Response** (form → Workflow → Actions → Add New). It needs Formspree's Professional plan or higher; the free plan doesn't include it.
 - **messenger** / **viber**: your Facebook Page username and Viber number. Each fills in a "Rather ask first?" link near the bottom of the page. Left empty, the links stay hidden.
 
 - **guestbook**: real guest quotes, with their permission. While it is empty, the "From the guestbook" section shows three examples, each marked "Example, not a real guest". Add one real entry and the examples disappear.
 
 ## Link previews
 
-The page has Open Graph and Twitter tags, so a shared link shows a title, description and the lagoon photo in Messenger, Facebook, Viber and X. `og:url` points to the live site, https://hiimkylepogi.github.io/tala-cove/. If the site moves to another address, update that line in the `<head>`.
+The page has Open Graph and Twitter tags, so a shared link shows a title, description and the lagoon photo in Messenger, Facebook, Viber and X. `og:url` points to the live site, https://hiimkylepogi.github.io/tala-cove/. If the site moves to another address, update that line in the `<head>`, and the `/tala-cove/` paths in `404.html`.
 
 ## Publish on GitHub Pages
 

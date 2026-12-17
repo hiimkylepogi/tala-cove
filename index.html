@@ -29,6 +29,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="css/style.css">
+<noscript><style>#bookForm,.villa__choose,.menu-btn{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#booking">Skip to booking</a>
@@ -56,6 +57,9 @@
 
     <section id="booking" aria-labelledby="booking-title">
       <h2 id="booking-title" class="visually-hidden">Check your dates</h2>
+      <noscript>
+        <p class="nojs">Checking dates and sending a request need JavaScript, which is turned off in this browser. Turn it on, or open this page in another browser, and the booking form will appear here.</p>
+      </noscript>
 
       <form class="book" id="bookForm" novalidate>
         <div class="book__row pair">
@@ -105,6 +109,11 @@
       </form>
 
       <form class="request" id="requestForm" hidden novalidate>
+        <!-- Spam trap: people never see this field; bots that fill it in are ignored. -->
+        <div class="hp" aria-hidden="true">
+          <label for="hpField">Leave this field empty</label>
+          <input type="text" id="hpField" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
         <div class="book">
           <div class="book__row">
             <div class="field">
@@ -157,6 +166,7 @@
         <h2>Your nights are on hold.</h2>
         <p id="confirmText"></p>
         <p class="ref" id="confirmRef"></p>
+        <p><a class="linkbtn cal" id="calLink" href="#" hidden>Add these nights to your calendar</a></p>
         <p class="demo-note" id="demoNote">This is a design test: no request was actually sent.</p>
       </div>
     </section>
